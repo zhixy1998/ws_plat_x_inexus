@@ -32,7 +32,6 @@ public class GlobalExceptionHandler {
 
         return buildResponse(result, request);
     }
-
     // 2. 处理 @RequestBody 配合 @Valid 触发的 JSON 校验异常
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Result<String>> handleValidationException(MethodArgumentNotValidException ex, HttpServletRequest request) {

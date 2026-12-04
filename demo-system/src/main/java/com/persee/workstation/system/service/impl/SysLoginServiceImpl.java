@@ -50,7 +50,7 @@ public class SysLoginServiceImpl implements SysLoginService {
         String token = jwtTokenService.generateToken(
                 String.valueOf(user.getId()),
                 user.getUserName(),
-                Set.of()
+                Set.of("system:user:profile")
         );
         return new LoginUserInfoVO(token, user.getUserName(), user.getNickName());
     }
