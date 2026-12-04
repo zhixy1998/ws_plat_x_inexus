@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.persee.workstation</groupId>
+        <artifactId>demo</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>demo-system</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>demo-system</name>
+    <description>系统服务：登录能力（从 demo-legacy 迁移，复用 demo-common 公共封装）</description>
+
+    <dependencies>
+        <!-- 公共封装：Result / BusinessException / GlobalExceptionHandler / PasswordUtils -->
+        <dependency>
+            <groupId>com.persee.workstation</groupId>
+            <artifactId>demo-common</artifactId>
+        </dependency>
+
+        <!-- Web / 参数校验 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 基础设施：数据源/ORM、表隔离守卫、MQ、缓存、审计日志、权限工具 -->
+        <dependency>
+            <groupId>com.persee.workstation</groupId>
+            <artifactId>demo-infra</artifactId>
+        </dependency>
+
+        <!-- common 的 lombok 是 optional，不会传递，这里需单独声明 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
